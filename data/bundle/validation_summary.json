@@ -1,0 +1,25 @@
+{
+  "dataset": "supply_chain_synthetic.csv",
+  "rows": 1200,
+  "columns": 14,
+  "synthetic": true,
+  "seed": 7688,
+  "target": "disruption_event",
+  "target_distribution": {
+    "0": 610,
+    "1": 590
+  },
+  "missing_values_per_feature": {
+    "supplier_on_time_pct": 15,
+    "lead_time_days": 15,
+    "lead_time_std_days": 10,
+    "inventory_coverage_days": 12,
+    "transport_delay_hours": 12,
+    "fuel_cost_index": 14,
+    "port_congestion_index": 25,
+    "order_volume_units": 13,
+    "supplier_concentration_pct": 19,
+    "weather_disruption_index": 16
+  },
+  "notice": "Synthetic educational data. No real people, utility customers, patients, water samples or payment accounts are represented."
+}

@@ -1,0 +1,15 @@
+column,role,type,unit,description,synthetic_range
+supplier_on_time_pct,input feature,numeric,%,Recent supplier delivery reliability.,35 to 100
+lead_time_days,input feature,numeric,days,Average replenishment lead time.,1 to 90
+lead_time_std_days,input feature,numeric,days,Variation in supplier lead times.,0 to 35
+inventory_coverage_days,input feature,numeric,days,Days of demand covered by stock.,0 to 120
+transport_delay_hours,input feature,numeric,hours,Average delay across active lanes.,0 to 120
+fuel_cost_index,input feature,numeric,index,Normalized fuel-price pressure.,60 to 180
+port_congestion_index,input feature,numeric,index,Synthetic congestion at origin or destination.,0 to 100
+order_volume_units,input feature,numeric,units,Volume moving through the network.,100 to 50000
+supplier_concentration_pct,input feature,numeric,%,Share dependent on the largest suppliers.,5 to 100
+weather_disruption_index,input feature,numeric,index,Severity of weather along logistics lanes.,0 to 100
+disruption_event,target label,binary,risk class,Synthetic multi-source logistics disruption label.,generated
+record_id,metadata,text,,Synthetic row identifier,generated
+observed_at,metadata,text,,Synthetic hourly timestamp,generated
+zone,metadata,text,,Synthetic zone metadata,generated

@@ -1,0 +1,121 @@
+{
+  "project": "AI-Based Prediction of Hidden Supply Chain Disruptions Using Multi-Source Logistics Data",
+  "project_slug": "supply_chain",
+  "algorithm": "Histogram Gradient Boosting",
+  "task": "classification",
+  "deep_feedforward_network": false,
+  "features": [
+    "supplier_on_time_pct",
+    "lead_time_days",
+    "lead_time_std_days",
+    "inventory_coverage_days",
+    "transport_delay_hours",
+    "fuel_cost_index",
+    "port_congestion_index",
+    "order_volume_units",
+    "supplier_concentration_pct",
+    "weather_disruption_index"
+  ],
+  "target": "disruption_event",
+  "engineering": [
+    {
+      "name": "delay_concentration_index",
+      "op": "multiply",
+      "left": 4,
+      "right": 8
+    },
+    {
+      "name": "inventory_lead_ratio",
+      "op": "ratio",
+      "left": 3,
+      "right": 1
+    },
+    {
+      "name": "reliability_congestion_balance",
+      "op": "subtract",
+      "left": 0,
+      "right": 6
+    }
+  ],
+  "dataset_sha256": "fefa60fb80aff2cc03caaf8375066efa1218364d39148b67ec01b448cb80ed95",
+  "dataset_rows": 1200,
+  "training_rows": 1200,
+  "metrics": {
+    "accuracy": 0.8068181818181818,
+    "precision_weighted": 0.8087234266747452,
+    "recall_weighted": 0.8068181818181818,
+    "f1_weighted": 0.806359357272688,
+    "confusion_matrix": [
+      [
+        114,
+        20
+      ],
+      [
+        31,
+        99
+      ]
+    ],
+    "class_labels": [
+      "0",
+      "1"
+    ],
+    "roc_auc": 0.9163030998851895,
+    "cv_mean": 0.8033720602757212,
+    "cv_std": 0.02291610377330333,
+    "train_rows": 936,
+    "test_rows": 264,
+    "dataset_rows": 1200,
+    "engineered_columns": 13,
+    "missing_report": {
+      "supplier_on_time_pct": 15,
+      "lead_time_days": 15,
+      "lead_time_std_days": 10,
+      "inventory_coverage_days": 12,
+      "transport_delay_hours": 12,
+      "fuel_cost_index": 14,
+      "port_congestion_index": 25,
+      "order_volume_units": 13,
+      "supplier_concentration_pct": 19,
+      "weather_disruption_index": 16
+    }
+  },
+  "prediction": {
+    "raw": 1,
+    "label": "Disruption likely",
+    "class": "1",
+    "probabilities": [
+      {
+        "class": "0",
+        "label": "Flow stable",
+        "probability": 0.004810777592180959
+      },
+      {
+        "class": "1",
+        "label": "Disruption likely",
+        "probability": 0.995189222407819
+      }
+    ],
+    "confidence": 0.995189222407819
+  },
+  "input_values": {
+    "supplier_on_time_pct": 61,
+    "lead_time_days": 42,
+    "lead_time_std_days": 18,
+    "inventory_coverage_days": 12,
+    "transport_delay_hours": 66,
+    "fuel_cost_index": 142,
+    "port_congestion_index": 78,
+    "order_volume_units": 28000,
+    "supplier_concentration_pct": 82,
+    "weather_disruption_index": 71
+  },
+  "synthetic_data": true,
+  "created_at": "2026-12-18T11:31:50.477754+00:00",
+  "libraries": {
+    "python": "3.13.18",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1"
+  },
+  "limitations": "Synthetic logistics demonstration only. It does not connect to live carriers or predict real company operations; validate decisions with current operational data."
+}
